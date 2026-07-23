@@ -1,0 +1,22 @@
+/* Sección de reels/showcase, manifiesto y "por qué AXUS". */
+.showsec{background:linear-gradient(160deg,#000,#0a0a0c 60%,#000);color:#fff;padding:130px 20px;position:relative;overflow:hidden;}
+.showsec .glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.18),transparent 65%);top:-200px;right:-150px;}
+.showsec-head{max-width:1120px;margin:0 auto 60px;text-align:center;position:relative;z-index:2;}
+.showsec-head .tag{font-size:13px;letter-spacing:3px;color:#64b5ff;text-transform:uppercase;margin-bottom:16px;}
+.showsec-head h2{font-size:clamp(32px,4.5vw,54px);font-weight:600;letter-spacing:-1.5px;background:linear-gradient(120deg,#fff,#9d9da3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.showsec-head p{color:#a1a1a6;font-size:18px;margin-top:14px;}
+.reels-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative;z-index:2;}
+.reel-card{position:relative;}.reel-card .num{position:absolute;top:-14px;left:-10px;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,var(--azul),#00c6fb);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;z-index:6;box-shadow:0 10px 24px rgba(0,113,227,.4);}
+.reel-frame{position:relative;width:100%;aspect-ratio:9/16;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,113,227,.25);border:8px solid #0a0a0c;background:#000;transition:.5s;cursor:pointer;}
+.reel-card:hover .reel-frame{transform:translateY(-10px) scale(1.02);box-shadow:0 50px 100px rgba(0,113,227,.4);}
+.reel-frame video{width:100%;height:100%;object-fit:cover;}
+.reel-frame .placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#555;gap:12px;background:linear-gradient(160deg,#111,#000);}.reel-frame .placeholder svg{width:50px;height:50px;}
+.reel-frame .pname{position:absolute;bottom:0;left:0;right:0;padding:30px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:600;font-size:15px;z-index:3;pointer-events:none;}
+
+.manifiesto{text-align:center;padding:130px 20px;max-width:900px;margin:0 auto;}
+.manifiesto h2{font-size:clamp(28px,4.5vw,52px);font-weight:600;letter-spacing:-1px;line-height:1.25;}.manifiesto h2 b{color:var(--azul);}.manifiesto p{font-size:20px;color:var(--gris2);margin-top:20px;}
+
+.beneficios{padding:110px 20px;max-width:1120px;margin:0 auto;}.beneficios h2{text-align:center;font-size:clamp(28px,4vw,44px);font-weight:600;margin-bottom:50px;}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.ben{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:38px 24px;text-align:center;transition:.45s;transform-style:preserve-3d;}.ben:hover{transform:translateY(-12px) rotateX(7deg);box-shadow:0 30px 60px rgba(0,0,0,.1);border-color:var(--azul);}
+.ben .ico{width:62px;height:62px;margin:0 auto 18px;border-radius:18px;background:linear-gradient(145deg,#1d1d1f,#3a3a3c);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.2);}.ben .ico svg{width:28px;height:28px;stroke:#fff;}.ben h4{font-size:17px;margin-bottom:6px;}.ben p{font-size:13px;color:var(--gris2);}

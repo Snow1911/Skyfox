@@ -1,0 +1,13 @@
+node_modules/
+.env
+.DS_Store
+
+# Backend
+server/data/
+server/uploads/
+
+# Frontend
+client/dist/
+
+# Vercel
+.vercel/

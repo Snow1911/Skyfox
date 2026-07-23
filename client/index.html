@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AXUS — Exclusividad en Tecnología</title>
+<link rel="icon" type="image/png" href="/iconoapp.png" />
+</head>
+<body>
+<canvas id="bg3d"></canvas>
+
+<div class="flash" id="flash">
+  <div class="fimg"><img src="/logoparamoviles.png" alt="AXUS" /></div>
+  <div class="ftxt">
+    <b>¡Oferta exclusiva AXUS!</b>
+    <span>Hasta 25% en productos seleccionados</span>
+    <span class="pulse">🔥 Por tiempo limitado</span>
+  </div>
+  <button class="fx" data-action="closeFlash">×</button>
+</div>
+
+<div class="proof" id="proof">
+  <div class="pav" id="proofAv">C</div>
+  <p id="proofTxt"></p>
+</div>
+
+<nav class="nav dark-nav" id="nav">
+  <div class="nav-c">
+    <img src="/logocolornegro.png" class="appicon" alt="AXUS" data-action="goHome" />
+    <ul class="nav-links">
+      <li><a data-action="goHome" data-arg="catalogo">Catálogo</a></li>
+      <li><a data-action="goHome" data-arg="beneficios">Por qué AXUS</a></li>
+      <li><a data-action="goHome" data-arg="testi">Opiniones</a></li>
+      <li><a data-action="goHome" data-arg="faq">Ayuda</a></li>
+    </ul>
+    <div style="display:flex;gap:18px;align-items:center;">
+      <div class="cart-btn" data-action="openCart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.6 13h11l2.6-9H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <button class="menu-toggle" data-action="toggleMobileMenu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page active" id="pageHome">
+  <header class="hero-video" id="heroVideo">
+    <div class="vidfallback" id="vidFallback"></div>
+    <div class="overlay"></div>
+    <div class="vcontent">
+      <p class="eyebrow">Exclusividad en Tecnología · Colombia</p>
+      <img src="/logocolorblanco.png" class="vlogo" alt="AXUS" />
+      <h1>La excelencia tiene un nombre.</h1>
+      <p class="sub">Tecnología que se siente tan bien como se ve.</p>
+      <div class="vlinks">
+        <button class="hb solid" data-action="goHome" data-arg="catalogo">Explorar colección</button>
+        <button class="hb line" data-action="goHome" data-arg="beneficios">Descubre AXUS</button>
+      </div>
+    </div>
+    <button class="vmute" id="vmute" data-action="toggleVideo" style="display:none;">❚❚</button>
+    <div class="scroll-cue"><div class="mouse"></div></div>
+  </header>
+
+  <div class="marquee"><div class="marquee-track">
+    <span>EXCLUSIVIDAD EN TECNOLOGÍA · CALIDAD PREMIUM · ENVÍO A TODA COLOMBIA · BUEN SERVICIO · </span>
+    <span>EXCLUSIVIDAD EN TECNOLOGÍA · CALIDAD PREMIUM · ENVÍO A TODA COLOMBIA · BUEN SERVICIO · </span>
+  </div></div>
+
+  <section class="cupon-sec reveal-scale" id="cuponSec">
+    <div class="cupon-box"><div class="glow"></div>
+      <h2>Tu descuento exclusivo te espera</h2>
+      <p>Usa este código en tu compra. ¡Solo por tiempo limitado!</p>
+      <div class="cupon-timer">
+        <div><b id="cupH">04</b><span>HORAS</span></div>
+        <div><b id="cupM">00</b><span>MIN</span></div>
+        <div><b id="cupS">00</b><span>SEG</span></div>
+      </div>
+      <div><div class="cupon-code"><span class="code" id="codeText">AXUS15</span><button data-action="copyCoupon">Copiar</button></div></div>
+      <p style="margin-top:16px;font-size:13px;" id="cupPctTxt">15% OFF en toda la tienda</p>
+    </div>
+  </section>
+
+  <div class="trust reveal-up">
+    <div class="t"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><b>Envío 3-4 días</b><span>A TODO COLOMBIA</span></div>
+    <div class="t"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><b>Calidad premium</b><span>PRODUCTOS SELECTOS</span></div>
+    <div class="t"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-9-9"/></svg></div><b>Garantía 2 meses</b><span>POR DAÑO DE FÁBRICA</span></div>
+    <div class="t"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div><b>+3.000</b><span>CLIENTES FELICES</span></div>
+  </div>
+
+  <section class="showsec reveal-up"><div class="glow"></div>
+    <div class="showsec-head">
+      <p class="tag">Diseño que enamora</p>
+      <h2>Nuestros 3 productos estrella</h2>
+      <p>Míralos en acción. Materiales premium y rendimiento extremo.</p>
+    </div>
+    <div class="reels-grid" id="reelsGrid"></div>
+  </section>
+
+  <section class="manifiesto reveal-up"><h2>No vendemos productos.<br>Entregamos <b>experiencias</b>.</h2><p>Una marca colombiana que eleva el estándar. Exclusividad, diseño y servicio cercano.</p></section>
+
+  <section class="beneficios reveal-up" id="beneficios"><h2>La diferencia AXUS</h2><div class="ben-grid">
+    <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h4>Envío 3-4 días</h4><p>Rápido y seguro a todo el país.</p></div>
+    <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><h4>Calidad premium</h4><p>Solo lo mejor llega a tus manos.</p></div>
+    <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-9-9"/></svg></div><h4>Garantía 2 meses</h4><p>Cobertura por daño de fábrica.</p></div>
+    <div class="ben"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg></div><h4>100% colombiano</h4><p>Una marca hecha para ti.</p></div>
+  </div></section>
+
+  <section class="catalogo reveal-up" id="catalogo">
+    <h2>Colección AXUS</h2>
+    <p class="sub">Toca un producto para ver más imágenes y detalles.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="testi reveal-up" id="testi"><div class="testi-grid-main">
+    <div class="head"><span class="tag">TESTIMONIOS</span><h2>Lo que más convence:<br>confianza.</h2><p class="note">Reseñas reales de clientes que confiaron en AXUS.</p></div>
+    <div class="testi-cards" id="testiCards"></div>
+  </div></section>
+
+  <section class="faq reveal-up" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq-item" data-action="toggleFaq"><div class="q">¿Cuánto tarda el envío? <span>+</span></div><div class="a">Entre 3 y 4 días hábiles según el producto y tu ciudad, a todo Colombia.</div></div>
+    <div class="faq-item" data-action="toggleFaq"><div class="q">¿Tienen garantía? <span>+</span></div><div class="a">Sí, 2 meses de garantía únicamente por daño de fábrica del producto.</div></div>
+    <div class="faq-item" data-action="toggleFaq"><div class="q">¿Qué métodos de pago aceptan? <span>+</span></div><div class="a">Tarjeta, PSE, transferencia (Nequi/Daviplata) y contra entrega.</div></div>
+    <div class="faq-item" data-action="toggleFaq"><div class="q">¿Cómo uso mi cupón? <span>+</span></div><div class="a">Copia el código y pégalo en el carrito antes de finalizar tu compra.</div></div>
+  </section>
+
+  <section class="news reveal-up">
+    <h2>Únete al círculo AXUS</h2>
+    <p>Acceso anticipado a lanzamientos y ofertas exclusivas.</p>
+    <form id="newsletterForm">
+      <input type="email" placeholder="Tu correo electrónico" required />
+      <button class="hb solid" style="border:none;" type="submit">Unirme</button>
+    </form>
+  </section>
+
+  <footer class="footer"><div class="footer-c"><div class="footer-grid">
+    <div class="footer-brand">
+      <img src="/logocolorblanco.png" alt="AXUS" />
+      <p>Exclusividad en tecnología, hecha en Colombia. Productos premium para tu día a día.</p>
+      <div class="social">
+        <a href="https://facebook.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 10.7a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm6.8-11a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg></a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3v12.3a2.5 2.5 0 1 1-2.5-2.5c.2 0 .5 0 .7.1V9.8a5.6 5.6 0 0 0-.7 0 5.5 5.5 0 1 0 5.5 5.5V9a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>PRODUCTOS</h4><a data-action="goHome" data-arg="catalogo">Catálogo</a><a data-action="goHome" data-arg="catalogo">Novedades</a><a data-action="goHome" data-arg="catalogo">Más vendidos</a></div>
+    <div class="footer-col"><h4>AYUDA</h4><a data-action="goHome" data-arg="faq">Envíos</a><a data-action="goHome" data-arg="faq">Pagos</a><a data-action="showWarranty">Garantía</a></div>
+    <div class="footer-col"><h4>AXUS</h4><a>Sobre nosotros</a><a>Contacto</a><a data-action="showWarranty">Política de garantía</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AXUS — Hecho en Colombia <span class="flag"><span style="background:#FCD116;"></span><span style="background:#003893;"></span><span style="background:#CE1126;"></span></span></p>
+    <a data-action="showWarranty" style="color:var(--gris);cursor:pointer;">Garantía 2 meses por daño de fábrica</a>
+  </div></div></footer>
+</div>
+
+<div class="page" id="pageGarantia"><div class="garantia">
+  <span class="back" data-action="goHome">‹ Volver a la tienda</span>
+  <h1>Garantía y devoluciones</h1>
+  <p class="lead">En AXUS respaldamos la calidad de nuestros productos.</p>
+  <div class="card-g"><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>Garantía de 2 meses</h3><p>Todos nuestros productos cuentan con <b>2 meses de garantía únicamente por daño de fábrica</b>. Si presenta una falla de fabricación, lo reemplazamos o reparamos sin costo.</p></div>
+  <div class="card-g"><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>¿Qué cubre?</h3><ul><li>Defectos de fabricación.</li><li>Fallas internas no provocadas por mal uso.</li><li>Componentes que no funcionan desde la entrega.</li></ul></div>
+  <div class="card-g"><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>¿Qué NO cubre?</h3><ul><li>Daños por mal uso, golpes o caídas.</li><li>Daños por líquidos.</li><li>Desgaste normal por uso.</li></ul></div>
+  <div class="card-g"><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>¿Cómo reclamar?</h3><p>Escríbenos por WhatsApp o redes sociales con tu número de pedido y una foto/video del daño. Respondemos en menos de 24 horas.</p></div>
+</div></div>
+
+<div class="cart-overlay" id="cartOverlay" data-action="closeCart"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head"><h3>Tu carrito</h3><button class="x" data-action="closeCart">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cupon-row"><input id="cuponInput" placeholder="Código de descuento" /><button data-action="applyCouponClick">Aplicar</button></div>
+    <div class="line"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <div class="line desc-line" id="descLine" style="display:none;"><span>Descuento</span><span id="descMonto">-$0</span></div>
+    <div class="ship">✓ Envío gratis incluido · 3-4 días</div>
+    <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="btng" data-action="startCheckout">Finalizar compra</button>
+  </div>
+</div>
+
+<div class="ov" id="pmodal">
+  <div class="pmodal">
+    <button class="closeX" data-action="closeModal" data-arg="pmodal">×</button>
+    <div class="gallery"><div class="main-img" id="pmMain"></div><div class="thumbs" id="pmThumbs"></div></div>
+    <div class="info">
+      <span class="badge" id="pmBadge"></span>
+      <h3 id="pmName"></h3>
+      <div class="stars">★★★★★ <span style="color:var(--gris);font-size:13px;">(4.9 · 312 reseñas)</span></div>
+      <p class="d" id="pmDesc"></p>
+      <div class="price" id="pmPrice"></div>
+      <div class="ahorro" id="pmAhorro"></div>
+      <div class="urg" id="pmUrg">🔥 <span id="pmViewers">17</span> personas viendo esto · Stock limitado</div>
+      <div id="pmLongDesc"></div>
+      <div id="pmSpecsBox"></div>
+      <div id="pmColorsBox"></div>
+      <div id="pmSizesBox"></div>
+      <div class="row2">
+        <button class="add" data-action="addFromModal">Añadir</button>
+        <button class="buy" data-action="buyNow">Comprar ya</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" data-action="closeLightbox"><img id="lightboxImg" src="" /></div>
+<div class="ov" id="modal"><div class="modal" id="modalBox"></div></div>
+
+<div class="panel-trigger" data-action="openAdmin"></div>
+<div class="ov" id="adminModal"><div class="admin">
+  <button class="closeX" data-action="closeModal" data-arg="adminModal">×</button>
+  <div id="adminLogin">
+    <h3>🔒 Panel AXUS</h3>
+    <div class="field"><input type="password" id="clave" placeholder="Contraseña" /></div>
+    <button class="btnp" data-action="loginAdmin">Entrar</button>
+  </div>
+  <div id="adminContent" style="display:none;">
+    <div class="tabs">
+      <div class="tab active" data-action="tabAdmin" data-arg="prod">Productos</div>
+      <div class="tab" data-action="tabAdmin" data-arg="cat">Categorías</div>
+      <div class="tab" data-action="tabAdmin" data-arg="video">Portada</div>
+      <div class="tab" data-action="tabAdmin" data-arg="reels">Reels</div>
+      <div class="tab" data-action="tabAdmin" data-arg="cup">Cupón</div>
+      <div class="tab" data-action="tabAdmin" data-arg="rev">Reseñas</div>
+      <div class="tab" data-action="tabAdmin" data-arg="ord">Pedidos</div>
+    </div>
+
+    <div id="tabProd">
+      <h3 id="prodFormTitle">➕ Producto</h3>
+      <div class="field"><label>Nombre</label><input id="aNombre" /></div>
+      <div class="field"><label>Categoría</label><select id="aCat"></select></div>
+      <div class="field"><label>Descripción corta</label><textarea id="aDesc" rows="2"></textarea></div>
+      <div class="field"><label>Descripción larga (opcional)</label><textarea id="aLong" rows="3"></textarea></div>
+      <div class="field"><label>Precio</label><input id="aPrice" type="number" /></div>
+      <div class="field"><label>Precio anterior (opcional)</label><input id="aOld" type="number" /></div>
+      <div class="field"><label>Etiqueta (ej: TOP · vacío=ninguna)</label><input id="aBadge" /></div>
+      <div class="toggle"><div class="switch" id="swLimit" data-action="toggleSwitch" data-arg="swLimit"></div><span>Producto limitado</span></div>
+      <div class="field"><label>Colores (#1d1d1f,#0071e3 · vacío=sin colores)</label><input id="aColors" /></div>
+      <div class="field"><label>Tallas (25,26,27 · vacío=sin tallas)</label><input id="aSizes" /></div>
+      <div class="field"><label>Especificaciones (Nombre:Valor por línea)</label><textarea id="aSpecs" rows="3"></textarea></div>
+      <div class="field"><label>Imágenes actuales (clic para quitar)</label><div class="imgs-preview" id="imgsCurrent"></div></div>
+      <div class="field"><label>Agregar imágenes nuevas</label><input id="aImgs" type="file" accept="image/*" multiple /><div class="imgs-preview" id="imgsPreview"></div></div>
+      <button class="btnp" data-action="guardarProducto">Guardar producto</button>
+      <button class="btnl" data-action="resetForm">Limpiar</button>
+      <h3>📦 Productos</h3><div class="lista" id="listaAdmin"></div>
+    </div>
+
+    <div id="tabCat" style="display:none;">
+      <h3>🏷️ Categorías</h3>
+      <div class="field"><input id="nuevaCat" placeholder="Nueva categoría" /></div>
+      <button class="btnp" data-action="agregarCat">Agregar</button>
+      <div id="listaCat" style="margin-top:16px;"></div>
+    </div>
+
+    <div id="tabVideo" style="display:none;">
+      <h3>🎥 Video de portada (estilo Apple)</h3>
+      <p class="hint">Sube un video horizontal para el fondo de la portada. Se reproduce automáticamente en bucle.</p>
+      <div class="field"><label>Video de portada</label><input id="heroVidFile" type="file" accept="video/*" /></div>
+      <button class="btnp" data-action="guardarHeroVid">Guardar portada</button>
+      <button class="btnl" data-action="quitarHeroVid">Quitar video</button>
+    </div>
+
+    <div id="tabReels" style="display:none;">
+      <h3>🎬 Reels (3 productos)</h3>
+      <p class="hint">Sube 3 videos verticales.</p>
+      <div class="field"><label>Reel 1 · Nombre</label><input id="r0name" /><input id="r0file" type="file" accept="video/*" style="margin-top:8px;" /></div>
+      <div class="field"><label>Reel 2 · Nombre</label><input id="r1name" /><input id="r1file" type="file" accept="video/*" style="margin-top:8px;" /></div>
+      <div class="field"><label>Reel 3 · Nombre</label><input id="r2name" /><input id="r2file" type="file" accept="video/*" style="margin-top:8px;" /></div>
+      <button class="btnp" data-action="guardarReels">Guardar reels</button>
+    </div>
+
+    <div id="tabCup" style="display:none;">
+      <h3>🎟️ Cupón</h3>
+      <div class="toggle"><div class="switch on" id="swCup" data-action="toggleCuponSwitch"></div><span>Mostrar cupón</span></div>
+      <div class="field"><label>Código</label><input id="cupCodeIn" style="text-transform:uppercase;" /></div>
+      <div class="field"><label>% descuento</label><input id="cupPctIn" type="number" /></div>
+      <button class="btnp" data-action="guardarCupon">Guardar</button>
+    </div>
+
+    <div id="tabRev" style="display:none;">
+      <h3>⭐ Reseñas</h3>
+      <div class="field"><label>Texto</label><textarea id="rvText" rows="2"></textarea></div>
+      <div class="field"><label>Nombre</label><input id="rvName" /></div>
+      <div class="field"><label>Ciudad</label><input id="rvCity" /></div>
+      <button class="btnp" data-action="guardarReview">Agregar / Guardar</button>
+      <button class="btnl" data-action="resetReview">Nueva</button>
+      <div class="lista" id="listaRev"></div>
+    </div>
+
+    <div id="tabOrd" style="display:none;">
+      <h3>🧾 Pedidos</h3>
+      <p class="hint">Pedidos reales creados desde el checkout. Cambia el estado cuando los proceses.</p>
+      <div class="lista" id="listaOrd"></div>
+    </div>
+  </div>
+</div></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
