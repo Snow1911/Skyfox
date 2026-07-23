@@ -1,99 +1,122 @@
-import { sql } from "./connection.js";
+import { supabase } from "./connection.js";
 
-export async function listProducts(categoryName) {
-  if (categoryName && categoryName !== "todos") {
-    return await sql`
-      SELECT p.*, c.name AS "categoryName"
-      FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
-      WHERE c.name = ${categoryName}
-      ORDER BY p.id ASC
-    `;
-  }
-  return await sql`
-    SELECT p.*, c.name AS "categoryName"
-    FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
-    ORDER BY p.id ASC
-  `;
+function normalizeProduct(product) {
+  return {
+    ...product,
+    categoryName: product.Category?.name || product.categoryName,
+    images: product.ProductImage || product.images || [],
+  };
 }
 
-async function attachImages(products) {
-  if (products.length === 0) return products;
-  const ids = products.map((p) => p.id);
-  const images = await sql`
-    SELECT * FROM "ProductImage" WHERE "productId" = ANY(${ids}) ORDER BY "order" ASC
-  `;
-  const byProduct = new Map();
-  for (const img of images) {
-    if (!byProduct.has(img.productId)) byProduct.set(img.productId, []);
-    byProduct.get(img.productId).push(img);
+function stripRelationFields(product) {
+  const { Category, ProductImage, ...rest } = product;
+  return rest;
+}
+
+export async function listProducts(categoryName) {
+  let query = supabase
+    .from("Product")
+    .select("*, Category(name), ProductImage(*)")
+    .order("id", { ascending: true });
+
+  if (categoryName && categoryName !== "todos") {
+    // First get the category id
+    const { data: cat } = await supabase
+      .from("Category")
+      .select("id")
+      .eq("name", categoryName)
+      .limit(1);
+    if (!cat?.[0]) return [];
+    query = query.eq("categoryId", cat[0].id);
   }
-  for (const p of products) p.images = byProduct.get(p.id) || [];
-  return products;
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data || []).map(normalizeProduct);
 }
 
 export async function findProductById(id) {
-  const rows = await sql`
-    SELECT p.*, c.name AS "categoryName"
-    FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
-    WHERE p.id = ${id}
-  `;
-  if (!rows[0]) return null;
-  const images = await sql`SELECT * FROM "ProductImage" WHERE "productId" = ${id} ORDER BY "order" ASC`;
-  rows[0].images = images;
-  return rows[0];
+  const { data, error } = await supabase
+    .from("Product")
+    .select("*, Category(name), ProductImage(*)")
+    .eq("id", id)
+    .limit(1);
+  if (error) throw error;
+  if (!data?.[0]) return null;
+  return normalizeProduct(data[0]);
 }
 
 export async function createProduct(data) {
-  const rows = await sql`
-    INSERT INTO "Product"
-      (name, description, "longDescription", price, "oldPrice", badge, limited,
-       colors, sizes, specs, "categoryId", "updatedAt")
-    VALUES (${data.name}, ${data.description}, ${data.longDescription}, ${data.price},
-            ${data.oldPrice}, ${data.badge}, ${data.limited},
-            ${data.colors}, ${data.sizes}, ${data.specs}, ${data.categoryId}, CURRENT_TIMESTAMP)
-    RETURNING id
-  `;
-  const id = rows[0].id;
-  let order = 0;
-  for (const url of data.imageUrls || []) {
-    await sql`
-      INSERT INTO "ProductImage" (url, "order", "productId") VALUES (${url}, ${order++}, ${id})
-    `;
+  const { data: newProduct, error } = await supabase
+    .from("Product")
+    .insert({
+      name: data.name,
+      description: data.description,
+      longDescription: data.longDescription,
+      price: data.price,
+      oldPrice: data.oldPrice,
+      badge: data.badge,
+      limited: data.limited,
+      colors: data.colors,
+      sizes: data.sizes,
+      specs: data.specs,
+      categoryId: data.categoryId,
+      updatedAt: new Date().toISOString(),
+    })
+    .select("*, Category(name), ProductImage(*)");
+  if (error) throw error;
+
+  const id = newProduct[0].id;
+
+  for (let order = 0; order < (data.imageUrls || []).length; order++) {
+    const { error: imgErr } = await supabase
+      .from("ProductImage")
+      .insert({ url: data.imageUrls[order], order, productId: id });
+    if (imgErr) throw imgErr;
   }
+
   return findProductById(id);
 }
 
 export async function updateProduct(id, data) {
-  await sql`
-    UPDATE "Product" SET
-      name = ${data.name},
-      description = ${data.description},
-      "longDescription" = ${data.longDescription},
-      price = ${data.price},
-      "oldPrice" = ${data.oldPrice},
-      badge = ${data.badge},
-      limited = ${data.limited},
-      colors = ${data.colors},
-      sizes = ${data.sizes},
-      specs = ${data.specs},
-      "categoryId" = ${data.categoryId},
-      "updatedAt" = CURRENT_TIMESTAMP
-    WHERE id = ${id}
-  `;
+  const { error } = await supabase
+    .from("Product")
+    .update({
+      name: data.name,
+      description: data.description,
+      longDescription: data.longDescription,
+      price: data.price,
+      oldPrice: data.oldPrice,
+      badge: data.badge,
+      limited: data.limited,
+      colors: data.colors,
+      sizes: data.sizes,
+      specs: data.specs,
+      categoryId: data.categoryId,
+      updatedAt: new Date().toISOString(),
+    })
+    .eq("id", id);
+  if (error) throw error;
 
   if (data.removeImageIds?.length) {
-    for (const imgId of data.removeImageIds) {
-      await sql`DELETE FROM "ProductImage" WHERE id = ${imgId}`;
-    }
+    const { error: delErr } = await supabase
+      .from("ProductImage")
+      .delete()
+      .in("id", data.removeImageIds);
+    if (delErr) throw delErr;
   }
 
   if (data.newImageUrls?.length) {
-    const countRows = await sql`SELECT COUNT(*)::int AS n FROM "ProductImage" WHERE "productId" = ${id}`;
-    let order = countRows[0].n;
+    const { count } = await supabase
+      .from("ProductImage")
+      .select("*", { count: "exact", head: true })
+      .eq("productId", id);
+    let order = count || 0;
     for (const url of data.newImageUrls) {
-      await sql`
-        INSERT INTO "ProductImage" (url, "order", "productId") VALUES (${url}, ${order++}, ${id})
-      `;
+      const { error: imgErr } = await supabase
+        .from("ProductImage")
+        .insert({ url, order: order++, productId: id });
+      if (imgErr) throw imgErr;
     }
   }
 
@@ -101,12 +124,24 @@ export async function updateProduct(id, data) {
 }
 
 export async function deleteProduct(id) {
-  const images = await sql`SELECT * FROM "ProductImage" WHERE "productId" = ${id}`;
-  await sql`DELETE FROM "Product" WHERE id = ${id}`;
-  return images;
+  const { data: images, error: imgErr } = await supabase
+    .from("ProductImage")
+    .select("*")
+    .eq("productId", id);
+  if (imgErr) throw imgErr;
+
+  const { error } = await supabase.from("Product").delete().eq("id", id);
+  if (error) throw error;
+
+  return images || [];
 }
 
 export async function getImagesByIds(ids) {
   if (ids.length === 0) return [];
-  return await sql`SELECT * FROM "ProductImage" WHERE id = ANY(${ids})`;
+  const { data, error } = await supabase
+    .from("ProductImage")
+    .select("*")
+    .in("id", ids);
+  if (error) throw error;
+  return data || [];
 }

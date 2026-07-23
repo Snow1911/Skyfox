@@ -1,64 +1,112 @@
-import { sql } from "./connection.js";
+import { supabase } from "./connection.js";
 
 export async function findProductsByIds(ids) {
   if (ids.length === 0) return [];
-  return await sql`SELECT * FROM "Product" WHERE id = ANY(${ids})`;
+  const { data, error } = await supabase
+    .from("Product")
+    .select("*")
+    .in("id", ids);
+  if (error) throw error;
+  return data || [];
 }
 
 export async function createOrderWithItems(order, items) {
-  const orderRows = await sql`
-    INSERT INTO "Order"
-      ("customerName", "idNumber", "whatsapp", "email",
-       "department", "city", "address", "paymentMethod",
-       subtotal, "discountPct", "discountAmount", total, status)
-    VALUES (${order.customerName}, ${order.idNumber}, ${order.whatsapp}, ${order.email},
-            ${order.department}, ${order.city}, ${order.address}, ${order.paymentMethod},
-            ${order.subtotal}, ${order.discountPct}, ${order.discountAmount}, ${order.total}, 'pendiente')
-    RETURNING id
-  `;
-  const orderId = orderRows[0].id;
+  const { data: orderData, error: orderErr } = await supabase
+    .from("Order")
+    .insert({
+      customerName: order.customerName,
+      idNumber: order.idNumber,
+      whatsapp: order.whatsapp,
+      email: order.email,
+      department: order.department,
+      city: order.city,
+      address: order.address,
+      paymentMethod: order.paymentMethod,
+      subtotal: order.subtotal,
+      discountPct: order.discountPct,
+      discountAmount: order.discountAmount,
+      total: order.total,
+      status: "pendiente",
+    })
+    .select();
+  if (orderErr) throw orderErr;
+
+  const orderId = orderData[0].id;
 
   for (const item of items) {
-    await sql`
-      INSERT INTO "OrderItem" ("orderId", "productId", "productName", "unitPrice", quantity)
-      VALUES (${orderId}, ${item.productId}, ${item.productName}, ${item.unitPrice}, ${item.quantity})
-    `;
+    const { error: itemErr } = await supabase.from("OrderItem").insert({
+      orderId,
+      productId: item.productId,
+      productName: item.productName,
+      unitPrice: item.unitPrice,
+      quantity: item.quantity,
+    });
+    if (itemErr) throw itemErr;
   }
 
   return getOrderById(orderId);
 }
 
 export async function getOrderById(id) {
-  const orders = await sql`SELECT * FROM "Order" WHERE id = ${id}`;
-  if (!orders[0]) return null;
-  const items = await sql`SELECT * FROM "OrderItem" WHERE "orderId" = ${id}`;
-  orders[0].items = items;
+  const { data: orders, error } = await supabase
+    .from("Order")
+    .select("*")
+    .eq("id", id)
+    .limit(1);
+  if (error) throw error;
+  if (!orders?.[0]) return null;
+
+  const { data: items } = await supabase
+    .from("OrderItem")
+    .select("*")
+    .eq("orderId", id);
+  orders[0].items = items || [];
   return orders[0];
 }
 
 export async function listOrders() {
-  const orders = await sql`SELECT * FROM "Order" ORDER BY "createdAt" DESC`;
-  for (const order of orders) {
-    const items = await sql`SELECT * FROM "OrderItem" WHERE "orderId" = ${order.id}`;
-    order.items = items;
+  const { data: orders, error } = await supabase
+    .from("Order")
+    .select("*")
+    .order("createdAt", { ascending: false });
+  if (error) throw error;
+
+  for (const order of orders || []) {
+    const { data: items } = await supabase
+      .from("OrderItem")
+      .select("*")
+      .eq("orderId", order.id);
+    order.items = items || [];
   }
-  return orders;
+  return orders || [];
 }
 
 export async function updateOrderStatus(id, status) {
-  await sql`UPDATE "Order" SET status = ${status} WHERE id = ${id}`;
+  const { error } = await supabase
+    .from("Order")
+    .update({ status })
+    .eq("id", id);
+  if (error) throw error;
   return getOrderById(id);
 }
 
 export async function recentPublicOrders() {
-  return await sql`
-    SELECT "customerName", city, "createdAt" FROM "Order"
-    WHERE status != 'cancelado'
-    ORDER BY "createdAt" DESC LIMIT 15
-  `;
+  const { data, error } = await supabase
+    .from("Order")
+    .select("customerName, city, createdAt")
+    .neq("status", "cancelado")
+    .order("createdAt", { ascending: false })
+    .limit(15);
+  if (error) throw error;
+  return data || [];
 }
 
 export async function getActiveCoupon() {
-  const rows = await sql`SELECT * FROM "Coupon" WHERE id = 1`;
-  return rows[0] ?? null;
+  const { data, error } = await supabase
+    .from("Coupon")
+    .select("*")
+    .eq("id", 1)
+    .limit(1);
+  if (error) throw error;
+  return data[0] ?? null;
 }

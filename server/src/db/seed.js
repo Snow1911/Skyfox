@@ -7,7 +7,7 @@ import { upsertAdmin } from "./admin.repo.js";
 import { upsertCategory, findCategoryByName } from "./categories.repo.js";
 import { upsertCoupon } from "./coupon.repo.js";
 import { setHeroVideoUrl, upsertReel } from "./siteConfig.repo.js";
-import { sql } from "./connection.js";
+import { supabase } from "./connection.js";
 
 const baseCategorias = ["Smartphones", "Laptops", "Audio", "Wearables", "Accesorios"];
 
@@ -55,25 +55,41 @@ async function main() {
 
   for (const name of baseCategorias) await upsertCategory(name);
 
-  const [productCount] = await sql`SELECT COUNT(*)::int AS n FROM "Product"`;
-  if (productCount.n === 0) {
+  const { count: productCount } = await supabase
+    .from("Product")
+    .select("*", { count: "exact", head: true });
+
+  if (productCount === 0) {
     for (const p of baseProductos) {
       const category = await findCategoryByName(p.c);
-      await sql`
-        INSERT INTO "Product"
-          (name, description, "longDescription", price, "oldPrice", badge, limited,
-           colors, sizes, specs, "categoryId", "updatedAt")
-        VALUES (${p.n}, ${p.d}, ${p.long}, ${p.p}, ${p.old}, ${p.b}, ${p.limit},
-                ${JSON.stringify(p.colors)}, ${JSON.stringify(p.sizes)}, ${JSON.stringify(p.specs)},
-                ${category.id}, CURRENT_TIMESTAMP)
-      `;
+      const { error } = await supabase.from("Product").insert({
+        name: p.n,
+        description: p.d,
+        longDescription: p.long,
+        price: p.p,
+        oldPrice: p.old,
+        badge: p.b,
+        limited: p.limit,
+        colors: JSON.stringify(p.colors),
+        sizes: JSON.stringify(p.sizes),
+        specs: JSON.stringify(p.specs),
+        categoryId: category.id,
+        updatedAt: new Date().toISOString(),
+      });
+      if (error) throw error;
     }
   }
 
-  const [reviewCount] = await sql`SELECT COUNT(*)::int AS n FROM "Review"`;
-  if (reviewCount.n === 0) {
+  const { count: reviewCount } = await supabase
+    .from("Review")
+    .select("*", { count: "exact", head: true });
+
+  if (reviewCount === 0) {
     for (const r of baseReviews) {
-      await sql`INSERT INTO "Review" (text, name, city) VALUES (${r.t}, ${r.n}, ${r.c})`;
+      const { error } = await supabase
+        .from("Review")
+        .insert({ text: r.t, name: r.n, city: r.c });
+      if (error) throw error;
     }
   }
 

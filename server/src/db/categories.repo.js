@@ -1,32 +1,49 @@
-import { sql } from "./connection.js";
+import { supabase } from "./connection.js";
 
 export async function listCategories() {
-  return await sql`SELECT * FROM "Category" ORDER BY id ASC`;
+  const { data, error } = await supabase
+    .from("Category")
+    .select("*")
+    .order("id", { ascending: true });
+  if (error) throw error;
+  return data;
 }
 
 export async function findCategoryByName(name) {
-  const rows = await sql`SELECT * FROM "Category" WHERE name = ${name}`;
-  return rows[0] ?? null;
+  const { data, error } = await supabase
+    .from("Category")
+    .select("*")
+    .eq("name", name)
+    .limit(1);
+  if (error) throw error;
+  return data[0] ?? null;
 }
 
 export async function createCategory(name) {
-  const rows = await sql`INSERT INTO "Category" (name) VALUES (${name}) RETURNING *`;
-  return rows[0];
+  const { data, error } = await supabase
+    .from("Category")
+    .insert({ name })
+    .select();
+  if (error) throw error;
+  return data[0];
 }
 
 export async function upsertCategory(name) {
-  await sql`
-    INSERT INTO "Category" (name) VALUES (${name})
-    ON CONFLICT (name) DO NOTHING
-  `;
-  return findCategoryByName(name);
+  const existing = await findCategoryByName(name);
+  if (existing) return existing;
+  return createCategory(name);
 }
 
 export async function countProductsInCategory(categoryId) {
-  const rows = await sql`SELECT COUNT(*)::int AS n FROM "Product" WHERE "categoryId" = ${categoryId}`;
-  return rows[0].n;
+  const { count, error } = await supabase
+    .from("Product")
+    .select("*", { count: "exact", head: true })
+    .eq("categoryId", categoryId);
+  if (error) throw error;
+  return count;
 }
 
 export async function deleteCategoryById(id) {
-  await sql`DELETE FROM "Category" WHERE id = ${id}`;
+  const { error } = await supabase.from("Category").delete().eq("id", id);
+  if (error) throw error;
 }

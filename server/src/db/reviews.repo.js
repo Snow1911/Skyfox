@@ -1,23 +1,34 @@
-import { sql } from "./connection.js";
+import { supabase } from "./connection.js";
 
 export async function listReviews() {
-  return await sql`SELECT * FROM "Review" ORDER BY id ASC`;
+  const { data, error } = await supabase
+    .from("Review")
+    .select("*")
+    .order("id", { ascending: true });
+  if (error) throw error;
+  return data;
 }
 
 export async function createReview(text, name, city) {
-  const rows = await sql`
-    INSERT INTO "Review" (text, name, city) VALUES (${text}, ${name}, ${city})
-    RETURNING *
-  `;
-  return rows[0];
+  const { data, error } = await supabase
+    .from("Review")
+    .insert({ text, name, city })
+    .select();
+  if (error) throw error;
+  return data[0];
 }
 
 export async function updateReview(id, text, name, city) {
-  await sql`UPDATE "Review" SET text = ${text}, name = ${name}, city = ${city} WHERE id = ${id}`;
-  const rows = await sql`SELECT * FROM "Review" WHERE id = ${id}`;
-  return rows[0];
+  const { data, error } = await supabase
+    .from("Review")
+    .update({ text, name, city })
+    .eq("id", id)
+    .select();
+  if (error) throw error;
+  return data[0];
 }
 
 export async function deleteReview(id) {
-  await sql`DELETE FROM "Review" WHERE id = ${id}`;
+  const { error } = await supabase.from("Review").delete().eq("id", id);
+  if (error) throw error;
 }

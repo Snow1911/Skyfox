@@ -1,17 +1,20 @@
-// Conexión a PostgreSQL vía postgres.js (cliente PostgreSQL universal).
-// Funciona con Supabase, Vercel, localhost, etc.
-// Lee la URL de conexión de la variable de entorno POSTGRES_URL.
+// Conexión a Supabase vía @supabase/supabase-js.
+// Se conecta por HTTPS (puerto 443) a la API de Supabase, evitando
+// problemas de DNS/puertos con la conexión directa a PostgreSQL.
 
-import postgres from "postgres";
+import { createClient } from "@supabase/supabase-js";
 
-const connectionString = process.env.POSTGRES_URL;
-if (!connectionString) {
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!supabaseUrl || !supabaseKey) {
   throw new Error(
-    "Falta POSTGRES_URL en las variables de entorno. Revisa server/.env"
+    "Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY en las variables de entorno."
   );
 }
 
-const sql = postgres(connectionString);
+export const supabase = createClient(supabaseUrl, supabaseKey, {
+  auth: { persistSession: false },
+});
 
-export { sql };
-export default sql;
+export default supabase;
