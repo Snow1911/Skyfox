@@ -14,3 +14,9 @@
 .footer-bottom{padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:var(--gris);}.flag{display:inline-flex;height:12px;border-radius:2px;overflow:hidden;vertical-align:middle;margin-left:6px;}.flag span{width:8px;}
 
 .garantia{max-width:840px;margin:0 auto;padding:140px 24px 100px;}.garantia .back{display:inline-flex;align-items:center;gap:8px;color:var(--azul);margin-bottom:30px;cursor:pointer;font-size:15px;}.garantia h1{font-size:clamp(34px,5vw,56px);font-weight:600;letter-spacing:-1.5px;margin-bottom:16px;}.garantia .lead{font-size:20px;color:var(--gris2);margin-bottom:40px;}.garantia .card-g{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:34px;margin-bottom:20px;box-shadow:0 10px 40px rgba(0,0,0,.04);}.garantia .card-g h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px;}.garantia .card-g h3 svg{width:24px;height:24px;stroke:var(--azul);}.garantia .card-g p,.garantia .card-g li{color:var(--gris2);font-size:15px;line-height:1.7;}.garantia .card-g ul{margin-left:20px;margin-top:10px;}
+
+/* Botón flotante de WhatsApp */
+.whatsapp-float{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:999;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:.3s;animation:wpulse 2s infinite;}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,.5);}
+.whatsapp-float svg{width:28px;height:28px;}
+@keyframes wpulse{0%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7)}100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}}

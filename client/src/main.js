@@ -8,7 +8,7 @@ import "./css/modal.css";
 import "./css/admin.css";
 import "./css/responsive.css";
 
-import { initActionDelegation } from "./js/actions.js";
+import { initActionDelegation, registerAction } from "./js/actions.js";
 import { initHeroBg } from "./js/heroBg.js";
 import { initNav } from "./js/nav.js";
 import { initHeroVideo, applyHeroVideo } from "./js/heroVideo.js";
@@ -30,6 +30,11 @@ async function bootstrap() {
   // Delegación de eventos primero: todo lo demás registra sus acciones
   // contra este único listener, así que tiene que existir antes.
   initActionDelegation();
+
+  // Botón flotante de WhatsApp
+  registerAction("openWhatsApp", () => {
+    window.open("https://wa.me/573018861855", "_blank");
+  });
 
   initHeroBg();
   initNav();
