@@ -55,8 +55,8 @@ async function main() {
 
   for (const name of baseCategorias) await upsertCategory(name);
 
-  const { rows } = await sql`SELECT COUNT(*)::int AS n FROM "Product"`;
-  if (rows[0].n === 0) {
+  const [productCount] = await sql`SELECT COUNT(*)::int AS n FROM "Product"`;
+  if (productCount.n === 0) {
     for (const p of baseProductos) {
       const category = await findCategoryByName(p.c);
       await sql`
@@ -70,8 +70,8 @@ async function main() {
     }
   }
 
-  const { rows: reviewCount } = await sql`SELECT COUNT(*)::int AS n FROM "Review"`;
-  if (reviewCount[0].n === 0) {
+  const [reviewCount] = await sql`SELECT COUNT(*)::int AS n FROM "Review"`;
+  if (reviewCount.n === 0) {
     for (const r of baseReviews) {
       await sql`INSERT INTO "Review" (text, name, city) VALUES (${r.t}, ${r.n}, ${r.c})`;
     }

@@ -1,8 +1,17 @@
-// Conexión a PostgreSQL vía @vercel/postgres.
-// Se conecta a Supabase PostgreSQL usando la variable de entorno POSTGRES_URL.
-// En localhost usa server/.env; en Vercel se configura desde el dashboard.
+// Conexión a PostgreSQL vía postgres.js (cliente PostgreSQL universal).
+// Funciona con Supabase, Vercel, localhost, etc.
+// Lee la URL de conexión de la variable de entorno POSTGRES_URL.
 
-import { sql } from "@vercel/postgres";
+import postgres from "postgres";
+
+const connectionString = process.env.POSTGRES_URL;
+if (!connectionString) {
+  throw new Error(
+    "Falta POSTGRES_URL en las variables de entorno. Revisa server/.env"
+  );
+}
+
+const sql = postgres(connectionString);
 
 export { sql };
 export default sql;

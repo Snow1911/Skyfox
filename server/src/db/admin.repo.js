@@ -1,7 +1,7 @@
 import { sql } from "./connection.js";
 
 export async function findAdminByUsername(username) {
-  const { rows } = await sql`SELECT * FROM "AdminUser" WHERE username = ${username}`;
+  const rows = await sql`SELECT * FROM "AdminUser" WHERE username = ${username}`;
   return rows[0] ?? null;
 }
 

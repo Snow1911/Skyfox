@@ -1,30 +1,25 @@
 import { sql } from "./connection.js";
 
 export async function listProducts(categoryName) {
-  let rows;
   if (categoryName && categoryName !== "todos") {
-    const result = await sql`
+    return await sql`
       SELECT p.*, c.name AS "categoryName"
       FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
       WHERE c.name = ${categoryName}
       ORDER BY p.id ASC
     `;
-    rows = result.rows;
-  } else {
-    const result = await sql`
-      SELECT p.*, c.name AS "categoryName"
-      FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
-      ORDER BY p.id ASC
-    `;
-    rows = result.rows;
   }
-  return attachImages(rows);
+  return await sql`
+    SELECT p.*, c.name AS "categoryName"
+    FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
+    ORDER BY p.id ASC
+  `;
 }
 
 async function attachImages(products) {
   if (products.length === 0) return products;
   const ids = products.map((p) => p.id);
-  const { rows: images } = await sql`
+  const images = await sql`
     SELECT * FROM "ProductImage" WHERE "productId" = ANY(${ids}) ORDER BY "order" ASC
   `;
   const byProduct = new Map();
@@ -37,21 +32,19 @@ async function attachImages(products) {
 }
 
 export async function findProductById(id) {
-  const { rows } = await sql`
+  const rows = await sql`
     SELECT p.*, c.name AS "categoryName"
     FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
     WHERE p.id = ${id}
   `;
   if (!rows[0]) return null;
-  const { rows: images } = await sql`
-    SELECT * FROM "ProductImage" WHERE "productId" = ${id} ORDER BY "order" ASC
-  `;
+  const images = await sql`SELECT * FROM "ProductImage" WHERE "productId" = ${id} ORDER BY "order" ASC`;
   rows[0].images = images;
   return rows[0];
 }
 
 export async function createProduct(data) {
-  const { rows } = await sql`
+  const rows = await sql`
     INSERT INTO "Product"
       (name, description, "longDescription", price, "oldPrice", badge, limited,
        colors, sizes, specs, "categoryId", "updatedAt")
@@ -95,10 +88,8 @@ export async function updateProduct(id, data) {
   }
 
   if (data.newImageUrls?.length) {
-    const { rows: count } = await sql`
-      SELECT COUNT(*)::int AS n FROM "ProductImage" WHERE "productId" = ${id}
-    `;
-    let order = count[0].n;
+    const countRows = await sql`SELECT COUNT(*)::int AS n FROM "ProductImage" WHERE "productId" = ${id}`;
+    let order = countRows[0].n;
     for (const url of data.newImageUrls) {
       await sql`
         INSERT INTO "ProductImage" (url, "order", "productId") VALUES (${url}, ${order++}, ${id})
@@ -110,14 +101,12 @@ export async function updateProduct(id, data) {
 }
 
 export async function deleteProduct(id) {
-  const { rows: images } = await sql`SELECT * FROM "ProductImage" WHERE "productId" = ${id}`;
-  // ON DELETE CASCADE se lleva las imágenes en la BD
+  const images = await sql`SELECT * FROM "ProductImage" WHERE "productId" = ${id}`;
   await sql`DELETE FROM "Product" WHERE id = ${id}`;
   return images;
 }
 
 export async function getImagesByIds(ids) {
   if (ids.length === 0) return [];
-  const { rows } = await sql`SELECT * FROM "ProductImage" WHERE id = ANY(${ids})`;
-  return rows;
+  return await sql`SELECT * FROM "ProductImage" WHERE id = ANY(${ids})`;
 }
