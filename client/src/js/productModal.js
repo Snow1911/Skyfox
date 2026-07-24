@@ -28,9 +28,9 @@ function paintGallery() {
          <button class="navbtn next" data-action="galNav" data-arg="1">›</button>
          <div class="counter">${galIndex + 1} / ${images.length}</div>`
       : "";
-    main.innerHTML = `<img src="${images[galIndex].url}" data-action="zoomImg" data-arg="${galIndex}">${nav}`;
+    main.innerHTML = `<img src="${images[galIndex].url}" data-action="zoomImg" data-arg="${galIndex}" loading="lazy" decoding="async" />${nav}`;
     th.innerHTML = images
-      .map((im, k) => `<div class="${k === galIndex ? "act" : ""}" data-action="galSet" data-arg="${k}"><img src="${im.url}"></div>`)
+      .map((im, k) => `<div class="${k === galIndex ? "act" : ""}" data-action="galSet" data-arg="${k}"><img src="${im.url}" loading="lazy" width="62" height="62" decoding="async" /></div>`)
       .join("");
   } else {
     main.innerHTML = phSvg;

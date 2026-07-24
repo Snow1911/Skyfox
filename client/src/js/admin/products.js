@@ -29,7 +29,13 @@ function renderCurrentImages(product) {
   const box = document.getElementById("imgsCurrent");
   box.innerHTML = (product?.images || [])
     .filter((img) => !removeImageIds.includes(img.id))
-    .map((img) => `<img src="${img.url}" data-action="marcarQuitarImg" data-arg="${img.id}" title="Clic para quitar">`)
+    .map((img) => {
+      // Validar que la URL sea segura (https o relativa)
+      const safeUrl = (img.url || "").startsWith("http") || (img.url || "").startsWith("/")
+        ? img.url.replace(/"/g, "&quot;").replace(/'/g, "&#39;")
+        : "";
+      return `<img src="${safeUrl}" loading="lazy" data-action="marcarQuitarImg" data-arg="${img.id}" title="Clic para quitar">`;
+    })
     .join("");
 }
 

@@ -23,7 +23,9 @@ export function renderGrid() {
       ? `<div class="ahorro">Ahorras ${money(p.oldPrice - p.price)}</div>`
       : `<div class="ahorro" style="visibility:hidden">.</div>`;
     const oldP = p.oldPrice && p.oldPrice > p.price ? `<small>${money(p.oldPrice)}</small>` : "";
-    const img = p.images?.length ? `<img src="${p.images[0].url}">` : phSvg;
+    const img = p.images?.length
+      ? `<img src="${p.images[0].url}" loading="lazy" width="400" height="400" decoding="async" onerror="this.classList.add('img-err');this.parentElement.classList.add('img-err')" />`
+      : phSvg;
     const multi = p.images?.length > 1 ? `<span class="multi">📷 ${p.images.length}</span>` : "";
 
     const card = document.createElement("div");

@@ -12,21 +12,47 @@ const REQUIRED_CUSTOMER_FIELDS = [
   "name", "idNumber", "whatsapp", "email", "department", "city", "address", "paymentMethod",
 ];
 
+// Sanitiza strings de entrada eliminando caracteres de control y normalizando
+function sanitizeStr(value) {
+  return String(value ?? "")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "") // Caracteres de control
+    .replace(/[<>"'\\]/g, "") // Caracteres potencialmente peligrosos
+    .trim();
+}
+
 // Crea un pedido. Deliberadamente NO confía en los precios que manda el
 // cliente: recalcula todo a partir de lo que hay en la base de datos, para
 // que nadie pueda manipular el total editando el request desde DevTools.
 export async function createOrder(req, res, next) {
   try {
-    const { customer, items, couponCode } = req.body;
+    const { customer: rawCustomer, items, couponCode } = req.body;
 
-    if (!customer || typeof customer !== "object") {
+    if (!rawCustomer || typeof rawCustomer !== "object") {
       throw new HttpError(400, "Faltan los datos del cliente.");
     }
+
+    // Sanitizar todos los campos del cliente
+    const customer = {};
     for (const field of REQUIRED_CUSTOMER_FIELDS) {
+      customer[field] = sanitizeStr(rawCustomer[field] || "");
       if (!customer[field]) throw new HttpError(400, `Falta el campo "${field}" del cliente.`);
     }
+
+    // Validar formato de email
+    if (!customer.email.includes("@") || customer.email.length > 254) {
+      throw new HttpError(400, "Correo electrónico inválido.");
+    }
+
     if (!Array.isArray(items) || items.length === 0) {
       throw new HttpError(400, "El pedido no tiene productos.");
+    }
+
+    // Validar que items no tengan más de 99 unidades del mismo producto
+    for (const it of items) {
+      const qty = Number(it.quantity) || 1;
+      if (qty < 1 || qty > 99) {
+        throw new HttpError(400, "Cantidad de productos inválida (mín. 1, máx. 99).");
+      }
     }
 
     const productIds = items.map((it) => Number(it.productId));

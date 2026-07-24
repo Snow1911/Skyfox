@@ -1,4 +1,82 @@
-/* Media queries — al final para que ganen especificidad por orden de carga. */
-@media(max-width:980px){.testi-grid-main{grid-template-columns:1fr;text-align:center;}.testi .head .note{margin:20px auto 0;}.footer-grid{grid-template-columns:1fr 1fr;}.reels-grid{grid-template-columns:1fr;max-width:340px;}.hero-video img.vlogo{height:70px;}}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}.ben-grid{grid-template-columns:repeat(2,1fr);}.pmodal{grid-template-columns:1fr;}.pmodal .main-img .ph svg{width:90px;height:90px;}}
-@media(max-width:640px){.nav-links{display:none;}.menu-toggle{display:block;}.grid{grid-template-columns:repeat(2,1fr);gap:14px;}.card{padding:18px;}.card .img-wrap{height:130px;}.card h3{font-size:16px;}.ben-grid,.footer-grid{grid-template-columns:1fr;}.modal .row{flex-direction:column;gap:0;}.trust{gap:26px;}.cart-panel{width:100vw;}.flash,.proof{left:10px;right:10px;max-width:none;}.cupon-box{padding:44px 22px;}.reels-grid{max-width:300px;}}
+/* Media queries — al final para que ganen especificidad por orden de carga.
+   Se incluyen optimizaciones específicas para iOS/Safari. */
+
+/* iOS Safari: scroll suave en paneles deslizantes y contenedores con scroll */
+.cart-items, .admin, .modal { -webkit-overflow-scrolling: touch; }
+.ov { -webkit-overflow-scrolling: touch; }
+
+/* iOS Safari: prevenir zoom automático en inputs (no se debe prevenir en todos,
+   solo donde el usuario no necesita zoom, como el formulario de checkout) */
+.modal input, .modal select, .admin input, .admin select {
+  font-size: 16px; /* Previene zoom automático en iOS al hacer foco */
+}
+
+/* iOS Safari: arreglo para backdrop-filter en elementos que no son el body */
+.cart-overlay, .ov {
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Smooth scrolling nativo para iOS */
+html {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ajuste para el notch de iPhone X+ */
+@media (viewport-fit: cover) {
+  .nav-c { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+  .cart-panel { padding-top: env(safe-area-inset-top); }
+  .admin { padding-left: max(36px, env(safe-area-inset-left)); padding-right: max(36px, env(safe-area-inset-right)); }
+}
+
+/* Fix de 300ms tap delay en iOS: usar touch-action: manipulation */
+.filtro, .card .acc button, .hb, .btnp, .btnl, [data-action] {
+  touch-action: manipulation;
+}
+
+@media(max-width:980px){
+  .testi-grid-main{grid-template-columns:1fr;text-align:center;}
+  .testi .head .note{margin:20px auto 0;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .reels-grid{grid-template-columns:1fr;max-width:340px;}
+  .hero-video img.vlogo{height:70px;}
+}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .ben-grid{grid-template-columns:repeat(2,1fr);}
+  .pmodal{grid-template-columns:1fr;max-height:100vh;border-radius:20px;}
+  .pmodal .gallery{padding:20px;min-height:260px;}
+  .pmodal .main-img img{max-height:260px;}
+  .pmodal .info{padding:24px;}
+  .pmodal .main-img .ph svg{width:90px;height:90px;}
+}
+/* Ajuste para iPhones pequeños (SE, 5/5S) y dispositivos <= 375px */
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .menu-toggle{display:block;}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .card{padding:14px;border-radius:18px;}
+  .card .img-wrap{height:110px;}
+  .card h3{font-size:15px;}
+  .card .desc{font-size:11px;min-height:24px;}
+  .card .acc button{padding:8px;font-size:12px;}
+  .ben-grid,.footer-grid{grid-template-columns:1fr;}
+  .modal .row{flex-direction:column;gap:0;}
+  .trust{gap:26px;}
+  .cart-panel{width:100vw;}
+  .flash,.proof{left:10px;right:10px;max-width:none;bottom:10px;}
+  .flash .fimg{width:44px;height:44px;}
+  .cupon-box{padding:36px 18px;border-radius:24px;}
+  .cupon-code .code{font-size:18px;letter-spacing:2px;}
+  .reels-grid{max-width:300px;}
+  .reel-frame{border-width:4px;border-radius:20px;}
+  .showsec{padding:80px 16px;}
+  .beneficios h2{font-size:28px;}
+  .catalogo{padding:80px 14px 90px;}
+}
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr;gap:16px;}
+  .card .img-wrap{height:150px;}
+  .hero-video h1{font-size:32px;}
+  .cupon-timer div{padding:12px 16px;min-width:60px;}
+  .cupon-timer div b{font-size:24px;}
+}

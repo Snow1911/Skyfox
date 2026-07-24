@@ -56,6 +56,36 @@ function buildCheckoutForm() {
   document.getElementById("checkoutForm").addEventListener("submit", onSubmitCheckout);
 }
 
+// Sanitiza un string eliminando caracteres potencialmente peligrosos.
+// No es tan agresivo como escapeHtml (que escapa para HTML), sino que
+// elimina caracteres de control y normaliza espacios.
+function sanitizeText(value) {
+  return String(value ?? "")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "") // Caracteres de control
+    .trim();
+}
+
+// Valida que los datos del cliente sean completos y seguros antes de enviar
+function validateCustomerData(data) {
+  const errors = [];
+  if (!data.name || data.name.length < 2) errors.push("Nombre completo es obligatorio (mín. 2 caracteres)");
+  if (!data.idNumber || data.idNumber.length < 4) errors.push("Cédula es obligatoria");
+  if (!data.whatsapp || data.whatsapp.length < 8) errors.push("WhatsApp es obligatorio");
+  if (!data.email || !data.email.includes("@")) errors.push("Correo electrónico inválido");
+  if (!data.department) errors.push("Departamento es obligatorio");
+  if (!data.city || data.city.length < 2) errors.push("Ciudad es obligatoria");
+  if (!data.address || data.address.length < 5) errors.push("Dirección es obligatoria (mín. 5 caracteres)");
+  if (!data.paymentMethod) errors.push("Método de pago es obligatorio");
+
+  // Validar que no haya caracteres sospechosos de inyección
+  const dangerous = /[<>{}\[\]()=;\\]/;
+  if (dangerous.test(data.name) || dangerous.test(data.address) || dangerous.test(data.city)) {
+    errors.push("Los campos contienen caracteres no permitidos");
+  }
+
+  return errors;
+}
+
 async function onSubmitCheckout(e) {
   e.preventDefault();
   const form = e.target;
@@ -63,11 +93,28 @@ async function onSubmitCheckout(e) {
   const submitBtn = form.querySelector(".submit");
   const data = Object.fromEntries(new FormData(form).entries());
 
+  // Sanitizar campos de texto antes de enviar
+  const sanitized = {
+    name: sanitizeText(data.name),
+    idNumber: sanitizeText(data.idNumber),
+    whatsapp: sanitizeText(data.whatsapp),
+    email: sanitizeText(data.email),
+    department: sanitizeText(data.department),
+    city: sanitizeText(data.city),
+    address: sanitizeText(data.address),
+    paymentMethod: sanitizeText(data.paymentMethod),
+  };
+
+  // Validar datos del cliente ANTES de enviar
+  const validationErrors = validateCustomerData(sanitized);
+  if (validationErrors.length > 0) {
+    errorBox.textContent = validationErrors.join(". ");
+    errorBox.style.display = "block";
+    return;
+  }
+
   const payload = {
-    customer: {
-      name: data.name, idNumber: data.idNumber, whatsapp: data.whatsapp, email: data.email,
-      department: data.department, city: data.city, address: data.address, paymentMethod: data.paymentMethod,
-    },
+    customer: sanitized,
     items: state.cart.map((x) => ({ productId: x.productId, quantity: x.qty })),
     couponCode: state.cuponAplicadoPct > 0 ? state.coupon.code : undefined,
   };
